@@ -1,2 +1,9 @@
 ROADMAP.md
 business-logic.md
+venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+*.log
+.DS_Store
