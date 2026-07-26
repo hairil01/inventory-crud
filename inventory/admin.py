@@ -3,6 +3,7 @@ from django.contrib import admin
 from .models import (
     Category,
     Customer,
+    InventoryHistory,
     Product,
     PurchaseOrder,
     PurchaseOrderItem,
@@ -45,3 +46,10 @@ class PurchaseOrderAdmin(admin.ModelAdmin):
     list_display = ("id", "supplier", "status", "created_at")
     list_filter = ("status", "supplier")
     inlines = (PurchaseOrderItemInline,)
+
+
+@admin.register(InventoryHistory)
+class InventoryHistoryAdmin(admin.ModelAdmin):
+    list_display = ("id", "product", "quantity", "movement_type", "reference", "created_at")
+    list_filter = ("movement_type",)
+    search_fields = ("product__name", "reference")

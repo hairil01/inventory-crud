@@ -57,3 +57,18 @@ class PurchaseOrderItem(models.Model):
 
     def __str__(self):
         return f"{self.product} x{self.quantity}"
+
+
+class InventoryHistory(models.Model):
+    class MovementType(models.TextChoices):
+        STOCK_IN = "stock_in", "Stock In"
+        STOCK_OUT = "stock_out", "Stock Out"
+
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="history")
+    quantity = models.IntegerField()
+    movement_type = models.CharField(max_length=20, choices=MovementType.choices)
+    reference = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.product} {self.quantity:+d} ({self.movement_type})"
