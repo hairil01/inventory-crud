@@ -1,6 +1,13 @@
 from django.contrib import admin
 
-from .models import Category, Customer, Product, Supplier
+from .models import (
+    Category,
+    Customer,
+    Product,
+    PurchaseOrder,
+    PurchaseOrderItem,
+    Supplier,
+)
 
 
 @admin.register(Category)
@@ -26,3 +33,15 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "sku", "price", "quantity", "category", "supplier")
     list_filter = ("category", "supplier")
     search_fields = ("name", "sku")
+
+
+class PurchaseOrderItemInline(admin.TabularInline):
+    model = PurchaseOrderItem
+    extra = 1
+
+
+@admin.register(PurchaseOrder)
+class PurchaseOrderAdmin(admin.ModelAdmin):
+    list_display = ("id", "supplier", "status", "created_at")
+    list_filter = ("status", "supplier")
+    inlines = (PurchaseOrderItemInline,)
