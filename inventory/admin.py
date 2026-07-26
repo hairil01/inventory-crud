@@ -4,6 +4,8 @@ from .models import (
     Category,
     Customer,
     InventoryHistory,
+    Order,
+    OrderItem,
     Product,
     PurchaseOrder,
     PurchaseOrderItem,
@@ -46,6 +48,18 @@ class PurchaseOrderAdmin(admin.ModelAdmin):
     list_display = ("id", "supplier", "status", "created_at")
     list_filter = ("status", "supplier")
     inlines = (PurchaseOrderItemInline,)
+
+
+class OrderItemInline(admin.TabularInline):
+    model = OrderItem
+    extra = 1
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ("id", "customer", "status", "created_at")
+    list_filter = ("status", "customer")
+    inlines = (OrderItemInline,)
 
 
 @admin.register(InventoryHistory)
